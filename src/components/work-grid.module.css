@@ -1,0 +1,157 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid #302f2a;
+}
+
+.card {
+  display: block;
+  min-width: 0;
+  padding: 30px 0;
+  border-bottom: 1px solid #302f2a;
+  color: #f1efe9;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.card:hover .titleRow h3,
+.card:focus-visible .titleRow h3 {
+  color: #c7f36b;
+}
+
+.card:focus-visible {
+  outline: 2px solid #c7f36b;
+  outline-offset: 5px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.6fr) minmax(0, 1.1fr) minmax(125px, 0.35fr);
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.category {
+  align-self: start;
+  margin: 6px 0 0;
+  color: #a5a39a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.titleRow h3 {
+  margin: 0;
+  color: #f1efe9;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  transition: color 160ms ease;
+}
+
+.titleRow svg {
+  flex: none;
+  color: #c7f36b;
+  transition: transform 150ms ease;
+}
+
+.card:hover .titleRow svg,
+.card:focus-visible .titleRow svg {
+  transform: translate(2px, -2px);
+}
+
+.description {
+  margin: 0;
+  color: #a5a39a;
+  font-size: 15px;
+  line-height: 1.65;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.visit {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: end;
+  border-bottom: 1px solid #c7f36b;
+  color: #c7f36b;
+  font-size: 14px;
+  font-weight: 700;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.compact {
+  border-top-color: #302f2a;
+}
+
+.compact .card {
+  padding-block: 22px;
+}
+
+@media (max-width: 760px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+  }
+
+  .category {
+    grid-column: 1 / -1;
+  }
+
+  .titleRow {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .visit {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}
+
+@media (max-width: 460px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .titleRow,
+  .description,
+  .visit {
+    grid-column: 1;
+  }
+
+  .visit {
+    justify-self: start;
+    grid-row: 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .titleRow h3,
+  .titleRow svg {
+    transition: none;
+  }
+
+  .card:hover .titleRow svg,
+  .card:focus-visible .titleRow svg {
+    transform: none;
+  }
+}
